@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Frosty Beverages | Wholesale Order</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f7ff 0%, #e9eefa 100%);
+      color: #1a2c3e;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 1.8rem;
+    }
+
+    /* header glass */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #ffb347, #ff6b6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #f12711, #f5af19);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.9);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f6392;
+      transition: 0.2s;
+    }
+
+    .contact-card:hover {
+      transform: scale(1.05);
+      background: white;
+    }
+
+    .address-bar {
+      background: rgba(255,248,225,0.85);
+      backdrop-filter: blur(4px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .brand-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #2c3e66, #1a4d6b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border-left: 6px solid #ff9800;
+      padding-left: 18px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .drink-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .drink-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.96);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(145deg, #fff6e0, #ffedd5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-img img {
+      max-width: 85%;
+      max-height: 125px;
+      object-fit: contain;
+    }
+
+    .img-placeholder {
+      font-size: 0.7rem;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+    }
+
+    .card-content {
+      padding: 1.3rem 1.3rem 1.6rem;
+    }
+
+    .size-badge {
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: linear-gradient(95deg, #fb8c00, #ff5722);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e67e22;
+      margin-bottom: 1rem;
+      border-left: 3px solid #ff9800;
+      padding-left: 10px;
+    }
+
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 245, 250, 0.7);
+      padding: 0.6rem 0.9rem;
+      border-radius: 60px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1e4663;
+    }
+
+    .product-price {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #feeed6;
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 50px;
+      color: #c45c00;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 4px 8px;
+      border-radius: 40px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-btn.minus {
+      background: #ffe2dd;
+      color: #d14500;
+    }
+
+    .qty-btn.plus {
+      background: #dcfce7;
+      color: #2b7a4b;
+    }
+
+    .summary-bar {
+      background: rgba(255,255,245,0.9);
+      border-radius: 60px;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+    }
+
+    .order-btn {
+      background: linear-gradient(105deg, #25D366, #128C7E);
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #ffffff, #fffaf2);
+      max-width: 500px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 2rem 1.8rem;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .modal-content h3 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg,#f97316,#dc2626);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content input, .modal-content textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 12px 0;
+      border: 1px solid #ffdcb5;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: #fffdf9;
+    }
+
+    .modal-content textarea {
+      border-radius: 28px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 50px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .submit-order {
+      background: #25D366;
+      color: white;
+    }
+
+    .close-modal {
+      background: #e2e8f0;
+    }
+
+    .footer-info {
+      margin-top: 3rem;
+      background: rgba(30,58,75,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 1rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .brand-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-header">
+    <div class="logo-area"><i class="fas fa-ice-cream logo-icon"></i><span class="logo-text">Frosty Wholesale</span></div>
+    <div class="contact-links">
+      <a href="tel:+923148068523" class="contact-card"><i class="fas fa-phone-alt"></i> Call</a>
+      <a href="https://wa.me/923148068523" target="_blank" class="contact-card"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+  <div class="address-bar">
+    <span><i class="fas fa-map-marker-alt"></i> Shop #12, Beverage Market, Lahore</span>
+    <span><i class="fas fa-clock"></i> 9AM–9PM | 📞 +92 314 8068523</span>
+  </div>
+  <div id="brands-container"></div>
+  <div class="summary-bar">
+    <span>📦 Total items: <strong id="total-quantity">0</strong></span>
+    <span>💰 Total PKR: <strong id="total-price">0</strong></span>
+  </div>
+  <div style="display: flex; justify-content: center; margin: 1rem 0 2rem;">
+    <button class="order-btn" id="open-order-modal"><i class="fab fa-whatsapp"></i> PLACE ORDER</button>
+  </div>
+  <div class="footer-info">
+    <span><i class="fas fa-store"></i> Frosty Beverages</span>
+    <span><i class="fas fa-envelope"></i> mubashirjilani0@gmail.com | 03148068523</span>
+  </div>
+</div>
+
+<!-- Modal Form -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <h3><i class="fas fa-clipboard-list"></i> Complete Order</h3>
+    <p style="margin-bottom: 8px;">Please provide your details to place order</p>
+    <input type="text" id="custName" placeholder="Full Name *" required>
+    <input type="tel" id="custPhone" placeholder="Phone Number * (e.g., 03148068523)" required>
+    <textarea id="custAddress" rows="2" placeholder="Delivery Address * (area, street, city)" required></textarea>
+    <div class="modal-buttons">
+      <button class="submit-order" id="confirmOrderBtn"><i class="fab fa-whatsapp"></i> Confirm & Send</button>
+      <button class="close-modal" id="closeModalBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- DATA (3 brands, 5 sizes each, 3 flavors per brand) ----------
+  const brands = [
+    { displayName: "🥤 Pepsi Collection", brandKey: "pepsi", products: ["Pepsi", "7up", "Marinda"] },
+    { displayName: "⚡ Next Cola Collection", brandKey: "nextcola", products: ["Netcola", "Fizzup", "Rango"] },
+    { displayName: "🍹 Coca‑Cola Collection", brandKey: "cocacola", products: ["Coca‑Cola", "Sprite", "Fanta"] }
+  ];
+  const sizes = [
+    { label: "Jumbo (2.5L)", key: "jumbo", basePrice: 190 },
+    { label: "1.5 Litre", key: "1.5L", basePrice: 150 },
+    { label: "1 Litre", key: "1L", basePrice: 110 },
+    { label: "500 ml", key: "500ml", basePrice: 80 },
+    { label: "300 ml", key: "300ml", basePrice: 60 }
+  ];
+
+  let quantities = {};
+  let productMetaMap = {};
+
+  function initQuantities() {
+    for (let b of brands) {
+      for (let s of sizes) {
+        for (let prod of b.products) {
+          const key = `${b.brandKey}|${s.key}|${prod}`;
+          quantities[key] = 0;
+          productMetaMap[key] = {
+            productFlavor: prod,
+            sizeLabel: s.label,
+            price: s.basePrice,
+            brandName: b.displayName
+          };
+        }
+      }
+    }
+  }
+
+  function buildUI() {
+    const container = document.getElementById('brands-container');
+    container.innerHTML = '';
+    for (let b of brands) {
+      const section = document.createElement('div');
+      section.classList.add('brand-section');
+      const title = document.createElement('h2');
+      title.classList.add('brand-title');
+      title.innerText = b.displayName;
+      section.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.classList.add('cards-grid');
+
+      for (let s of sizes) {
+        const card = document.createElement('div');
+        card.classList.add('drink-card');
+
+        // Image placeholder (user will replace later)
+        const imgDiv = document.createElement('div');
+        imgDiv.classList.add('card-img');
+        const img = document.createElement('img');
+        img.src = "https://placehold.co/400x200/fef3e2/ffb347?text=🥤+Cold+Drink";
+        img.alt = "cold drink";
+        imgDiv.appendChild(img);
+        const hint = document.createElement('div');
+        hint.classList.add('img-placeholder');
+        hint.innerText = "your image here";
+        imgDiv.appendChild(hint);
+        card.appendChild(imgDiv);
+
+        const content = document.createElement('div');
+        content.classList.add('card-content');
+
+        const sizeTitle = document.createElement('div');
+        sizeTitle.classList.add('size-badge');
+        sizeTitle.innerText = s.label;
+        content.appendChild(sizeTitle);
+
+        const sub = document.createElement('div');
+        sub.classList.add('brand-sub');
+        sub.innerText = b.displayName.split(' ')[0] + " series";
+        content.appendChild(sub);
+
+        // Create product rows for each flavor
+        for (let prod of b.products) {
+          const key = `${b.brandKey}|${s.key}|${prod}`;
+          const meta = productMetaMap[key];
+
+          const row = document.createElement('div');
+          row.classList.add('product-row');
+
+          const left = document.createElement('div');
+          left.classList.add('product-info');
+          const nameSpan = document.createElement('div');
+          nameSpan.classList.add('product-name');
+          nameSpan.innerText = prod;
+          const priceSpan = document.createElement('div');
+          priceSpan.classList.add('product-price');
+          priceSpan.innerText = `PKR ${meta.price}`;
+          left.appendChild(nameSpan);
+          left.appendChild(priceSpan);
+
+          const qtyCtrl = document.createElement('div');
+          qtyCtrl.classList.add('quantity-control');
+          const minusBtn = document.createElement('button');
+          minusBtn.classList.add('qty-btn', 'minus');
+          minusBtn.innerHTML = '<i class="fas fa-minus"></i>';
+          const qtySpan = document.createElement('span');
+          qtySpan.classList.add('qty-number');
+          qtySpan.innerText = quantities[key];
+          const plusBtn = document.createElement('button');
+          plusBtn.classList.add('qty-btn', 'plus');
+          plusBtn.innerHTML = '<i class="fas fa-plus"></i>';
+
+          qtyCtrl.appendChild(minusBtn);
+          qtyCtrl.appendChild(qtySpan);
+          qtyCtrl.appendChild(plusBtn);
+          row.appendChild(left);
+          row.appendChild(qtyCtrl);
+          content.appendChild(row);
+
+          // Event handlers
+          minusBtn.onclick = () => {
+            if (quantities[key] > 0) {
+              quantities[key]--;
+              qtySpan.innerText = quantities[key];
+              updateSummary();
+            }
+          };
+          plusBtn.onclick = () => {
+            quantities[key]++;
+            qtySpan.innerText = quantities[key];
+            updateSummary();
+          };
+        }
+
+        card.appendChild(content);
+        grid.appendChild(card);
+      }
+      section.appendChild(grid);
+      container.appendChild(section);
+    }
+    updateSummary();
+  }
+
+  function updateSummary() {
+    let totalQty = 0;
+    let totalPrice = 0;
+    for (let [key, qty] of Object.entries(quantities)) {
+      if (qty > 0) {
+        totalQty += qty;
+        totalPrice += (productMetaMap[key]?.price || 0) * qty;
+      }
+    }
+    document.getElementById('total-quantity').innerText = totalQty;
+    document.getElementById('total-price').innerText = totalPrice;
+  }
+
+  // Build order text for WhatsApp
+  function getOrderLines() {
+    const lines = [];
+    for (let [key, qty] of Object.entries(quantities)) {
+      if (qty > 0 && productMetaMap[key]) {
+        lines.push(`• ${qty}x ${productMetaMap[key].productFlavor} (${productMetaMap[key].sizeLabel}) = PKR ${productMetaMap[key].price * qty}`);
+      }
+    }
+    return lines;
+  }
+
+  // Direct WhatsApp with customer details and order
+  function sendToWhatsApp(name, phone, address, orderLines, total) {
+    let message = `🛒 *NEW WHOLESALE ORDER* 🛒%0A`;
+    message += `👤 *Name:* ${name}%0A`;
+    message += `📞 *Phone:* ${phone}%0A`;
+    message += `📍 *Address:* ${address}%0A%0A`;
+    message += `📦 *ORDER DETAILS:*%0A`;
+    orderLines.forEach(line => { message += `${line}%0A`; });
+    message += `%0A💰 *TOTAL AMOUNT: PKR ${total}*%0A%0A`;
+    message += `⏳ Please confirm availability and delivery. Thank you!`;
+    const whatsappUrl = `https://wa.me/923148068523?text=${message}`;
+    window.open(whatsappUrl, '_blank');
+  }
+
+  // ---------- Modal Logic ----------
+  const modal = document.getElementById('orderModal');
+  const openBtn = document.getElementById('open-order-modal');
+  const closeBtn = document.getElementById('closeModalBtn');
+  const confirmBtn = document.getElementById('confirmOrderBtn');
+
+  openBtn.onclick = () => {
+    // Check if any item selected
+    let hasItems = false;
+    for (let q of Object.values(quantities)) {
+      if (q > 0) { hasItems = true; break; }
+    }
+    if (!hasItems) {
+      alert("❌ Please add at least one product before placing order!");
+      return;
+    }
+    modal.style.display = 'flex';
+  };
+
+  closeBtn.onclick = () => {
+    modal.style.display = 'none';
+  };
+
+  window.onclick = (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  };
+
+  confirmBtn.onclick = () => {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Please fill in all fields: Name, Phone Number, and Address.");
+      return;
+    }
+
+    const orderLines = getOrderLines();
+    let total = 0;
+    for (let [key, qty] of Object.entries(quantities)) {
+      if (qty > 0 && productMetaMap[key]) {
+        total += productMetaMap[key].price * qty;
+      }
+    }
+
+    if (orderLines.length === 0) {
+      alert("No items selected. Add products before ordering.");
+      return;
+    }
+
+    // Send to WhatsApp immediately
+    sendToWhatsApp(name, phone, address, orderLines, total);
+
+    // Close modal and reset form
+    modal.style.display = 'none';
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('custAddress').value = '';
+  };
+
+  // Initialize everything
+  initQuantities();
+  buildUI();
+</script>
+</body>
+</html>
