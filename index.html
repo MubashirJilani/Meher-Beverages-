@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Maher Beverages | Wholesale Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Maher Beverages | Cold Drinks & More Wholesale</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -11,314 +11,378 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(145deg, #f0f7ff 0%, #e9eefa 100%);
+      background: linear-gradient(145deg, #f4f9ff 0%, #eef2f8 100%);
       color: #1a2c3e;
-      scroll-behavior: smooth;
+      padding-bottom: 1rem;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 1.5rem 1.8rem;
+      padding: 1rem 1rem 2rem;
     }
 
-    /* header glass */
     .top-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 2rem;
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(16px);
       border-radius: 60px;
-      padding: 0.8rem 1.8rem;
+      padding: 0.6rem 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
-
     .logo-area {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-
     .logo-icon {
-      font-size: 2.5rem;
-      background: linear-gradient(135deg, #ffb347, #ff6b6b);
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #ff9800, #ff5722);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
     .logo-text {
-      font-size: 1.9rem;
+      font-size: 1.6rem;
       font-weight: 800;
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(120deg, #f12711, #f5af19);
+      background: linear-gradient(120deg, #d35400, #f39c12);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
     .contact-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.8rem;
     }
-
     .contact-card {
-      background: rgba(255,255,255,0.9);
+      background: rgba(255, 255, 255, 0.95);
       padding: 0.5rem 1.2rem;
       border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f6392;
       display: flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      color: #1f6392;
       transition: 0.2s;
     }
-
     .contact-card:hover {
-      transform: scale(1.05);
+      transform: translateY(-2px);
       background: white;
     }
-
     .address-bar {
-      background: rgba(255,248,225,0.85);
-      backdrop-filter: blur(4px);
-      padding: 0.8rem 1.5rem;
+      background: rgba(255, 245, 220, 0.95);
+      padding: 0.7rem 1.2rem;
       border-radius: 50px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      margin-bottom: 2rem;
+      gap: 0.6rem;
+      font-size: 0.8rem;
       font-weight: 500;
-    }
-
-    .brand-title {
-      font-size: 1.9rem;
-      font-weight: 800;
-      font-family: 'Poppins', sans-serif;
       margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #2c3e66, #1a4d6b);
+    }
+    .brand-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 1.2rem 0 1rem;
+      background: linear-gradient(135deg, #1e4663, #2c7da0);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       border-left: 6px solid #ff9800;
-      padding-left: 18px;
+      padding-left: 16px;
     }
-
     .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
     }
-
+    @media (min-width: 680px) {
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 1.5rem;
+      }
+    }
     .drink-card {
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(2px);
-      border-radius: 36px;
+      background: white;
+      border-radius: 32px;
       overflow: hidden;
-      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
-      transition: all 0.3s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+      transition: 0.2s;
     }
-
     .drink-card:hover {
-      transform: translateY(-8px);
-      background: rgba(255,255,255,0.96);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
     }
-
     .card-img {
-      width: 100%;
-      height: 160px;
-      background: linear-gradient(145deg, #fff6e0, #ffedd5);
+      background: #fff8e7;
+      padding: 0.5rem;
+      text-align: center;
+      min-height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
-
     .card-img img {
-      max-width: 85%;
-      max-height: 125px;
+      max-height: 140px;
+      width: auto;
+      max-width: 90%;
       object-fit: contain;
     }
-
-    .img-placeholder {
-      font-size: 0.7rem;
-      background: rgba(0,0,0,0.5);
-      color: white;
-      padding: 4px 10px;
-      border-radius: 20px;
-      position: absolute;
-      bottom: 10px;
-      right: 12px;
-    }
-
     .card-content {
-      padding: 1.3rem 1.3rem 1.6rem;
+      padding: 1rem;
     }
-
     .size-badge {
       font-weight: 800;
-      font-size: 1.35rem;
-      background: linear-gradient(95deg, #fb8c00, #ff5722);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 1.2rem;
       color: #e67e22;
-      margin-bottom: 1rem;
-      border-left: 3px solid #ff9800;
-      padding-left: 10px;
     }
-
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #a45d2e;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid #ff9800;
+      padding-left: 8px;
+    }
     .product-row {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      background: rgba(245, 245, 250, 0.7);
-      padding: 0.6rem 0.9rem;
-      border-radius: 60px;
+      justify-content: space-between;
+      background: #fafcff;
+      padding: 0.6rem 0.8rem;
+      border-radius: 50px;
       margin-bottom: 10px;
+      gap: 6px;
     }
-
+    .product-info {
+      flex: 2;
+      min-width: 100px;
+    }
     .product-name {
       font-weight: 700;
-      font-size: 1rem;
-      color: #1e4663;
+      font-size: 0.95rem;
     }
-
     .product-price {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: #feeed6;
       display: inline-block;
-      padding: 2px 12px;
-      border-radius: 50px;
+      padding: 2px 10px;
+      border-radius: 30px;
+      margin-top: 4px;
       color: #c45c00;
     }
-
     .quantity-control {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: white;
       padding: 4px 8px;
       border-radius: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
     }
-
     .qty-btn {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: none;
       font-size: 1.2rem;
       font-weight: bold;
       cursor: pointer;
+      background: #f0f2f5;
     }
-
-    .qty-btn.minus {
-      background: #ffe2dd;
-      color: #d14500;
+    .qty-btn.minus { background: #ffe1d9; color: #bc3900; }
+    .qty-btn.plus { background: #d9f0e3; color: #2b7a4b; }
+    .qty-number {
+      font-weight: 700;
+      min-width: 28px;
+      text-align: center;
     }
-
-    .qty-btn.plus {
-      background: #dcfce7;
-      color: #2b7a4b;
+    .floating-cart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff9800, #f97316);
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.2s;
     }
-
-    .summary-bar {
-      background: rgba(255,255,245,0.9);
-      border-radius: 60px;
-      padding: 0.9rem 2rem;
+    .floating-cart:active { transform: scale(0.95); }
+    .floating-cart i { font-size: 2rem; color: white; }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #e63946;
+      color: white;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.8rem;
+      border: 2px solid white;
+      transition: transform 0.1s ease;
+    }
+    .cart-badge.bump { transform: scale(1.2); }
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: white;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+      z-index: 200;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      background: #ff9800;
+      color: white;
+      padding: 1.2rem;
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      margin: 2rem 0 1rem;
-      font-weight: 600;
-    }
-
-    .order-btn {
-      background: linear-gradient(105deg, #25D366, #128C7E);
-      border: none;
-      padding: 1rem 2rem;
+      align-items: center;
+      font-weight: bold;
       font-size: 1.2rem;
-      font-weight: 800;
-      border-radius: 50px;
-      color: white;
-      cursor: pointer;
-      transition: 0.2s;
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-      display: block;
     }
-
+    .cart-header i { cursor: pointer; font-size: 1.5rem; }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 0.8rem 0;
+    }
+    .cart-item-details { flex: 2; }
+    .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+    .cart-item-price { font-size: 0.75rem; color: #e67e22; }
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-item-controls button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .cart-total {
+      padding: 1rem;
+      border-top: 2px solid #ff9800;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-order-btn {
+      background: #25D366;
+      margin: 1rem;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 150;
+      display: none;
+    }
+    .overlay.active { display: block; }
+    .toast-notify {
+      position: fixed;
+      bottom: 100px;
+      right: 100px;
+      background: #2c3e2f;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 250;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .toast-notify.show { opacity: 1; }
     .modal {
       display: none;
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
       align-items: center;
       justify-content: center;
-      z-index: 1000;
+      z-index: 300;
+      padding: 1rem;
     }
-
     .modal-content {
-      background: linear-gradient(145deg, #ffffff, #fffaf2);
-      max-width: 500px;
-      width: 90%;
-      border-radius: 48px;
-      padding: 2rem 1.8rem;
-      animation: fadeUp 0.3s ease;
+      background: white;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 40px;
+      padding: 1.6rem;
     }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px);}
-      to { opacity: 1; transform: translateY(0);}
-    }
-
-    .modal-content h3 {
-      font-size: 1.8rem;
-      background: linear-gradient(135deg,#f97316,#dc2626);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 1rem;
-    }
-
+    .modal-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #e67e22; }
     .modal-content input, .modal-content textarea {
       width: 100%;
-      padding: 12px 16px;
-      margin: 12px 0;
-      border: 1px solid #ffdcb5;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: 1px solid #ffd7a5;
       border-radius: 60px;
-      font-size: 1rem;
-      background: #fffdf9;
     }
-
-    .modal-content textarea {
-      border-radius: 28px;
-    }
-
     .modal-buttons {
       display: flex;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 16px;
     }
-
     .modal-buttons button {
       flex: 1;
       padding: 12px;
@@ -327,69 +391,92 @@
       border: none;
       cursor: pointer;
     }
-
-    .submit-order {
-      background: #25D366;
-      color: white;
-    }
-
-    .close-modal {
-      background: #e2e8f0;
-    }
-
+    .submit-order { background: #25D366; color: white; }
+    .close-modal { background: #e9ecef; }
     .footer-info {
       margin-top: 3rem;
-      background: rgba(30,58,75,0.85);
-      backdrop-filter: blur(8px);
-      border-radius: 40px;
-      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #1e3a4d, #0f2c3b);
+      border-radius: 32px;
+      padding: 1.2rem 1.5rem;
       color: white;
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
     }
-
-    @media (max-width: 700px) {
-      .container { padding: 1rem; }
-      .brand-title { font-size: 1.5rem; }
+    .footer-info a { color: #ffb347; text-decoration: none; }
+    .bottom-order-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+    .bottom-order-btn {
+      background: linear-gradient(105deg, #25D366, #128C7E);
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 16px rgba(37,211,102,0.3);
+      transition: 0.2s;
+    }
+    .bottom-order-btn:active { transform: scale(0.98); }
+    @media (max-width: 550px) {
+      .footer-info { flex-direction: column; text-align: center; }
+      .toast-notify { bottom: 90px; right: 20px; left: auto; }
     }
   </style>
 </head>
 <body>
+
 <div class="container">
   <div class="top-header">
-    <div class="logo-area"><i class="fas fa-ice-cream logo-icon"></i><span class="logo-text">Maher Beverages Wholesale</span></div>
+    <div class="logo-area">
+      <i class="fas fa-wine-bottle logo-icon"></i>
+      <span class="logo-text">Maher Beverages Wholesalers</span>
+    </div>
     <div class="contact-links">
       <a href="tel:+923148068523" class="contact-card"><i class="fas fa-phone-alt"></i> Call</a>
       <a href="https://wa.me/923148068523" target="_blank" class="contact-card"><i class="fab fa-whatsapp"></i> WhatsApp</a>
     </div>
   </div>
   <div class="address-bar">
-    <span><i class="fas fa-map-marker-alt"></i> Shop #7, Maher Beverages Wholesalers,Karachi</span>
-    <span><i class="fas fa-clock"></i> 9AM–9PM | 📞 +92 314 8068523</span>
+    <span><i class="fas fa-map-marker-alt"></i> Shop #07, Maher Beverages, Main Korangi 05 Road, Karachi</span>
+    <span><i class="fas fa-clock"></i> 9AM – 9PM | 📞 +92 314 8068523</span>
   </div>
   <div id="brands-container"></div>
-  <div class="summary-bar">
-    <span>📦 Total items: <strong id="total-quantity">0</strong></span>
-    <span>💰 Total PKR: <strong id="total-price">0</strong></span>
-  </div>
-  <div style="display: flex; justify-content: center; margin: 1rem 0 2rem;">
-    <button class="order-btn" id="open-order-modal"><i class="fab fa-whatsapp"></i> PLACE ORDER</button>
-  </div>
-  <div class="footer-info">
-    <span><i class="fas fa-store"></i> Maher Beverages Wholesalers</span>
-    <span><i class="fas fa-envelope"></i> mubashirjilani0@gmail.com | 03148068523</span>
-  </div>
 </div>
 
-<!-- Modal Form -->
+<div class="floating-cart" id="floatingCartBtn">
+  <i class="fas fa-shopping-cart"></i>
+  <span class="cart-badge" id="cartBadge">0</span>
+</div>
+<div id="toastMsg" class="toast-notify">✓ Added to cart</div>
+
+<div class="overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span>Your Cart</span>
+    <i class="fas fa-times" id="closeCartBtn"></i>
+  </div>
+  <div class="cart-items" id="cartItemsList"><div style="text-align:center; padding:2rem;">Cart is empty</div></div>
+  <div class="cart-total"><span>Total:</span><span id="cartTotalPrice">PKR 0</span></div>
+  <button class="cart-order-btn" id="cartOrderBtn">Proceed to Order</button>
+</div>
+
 <div id="orderModal" class="modal">
   <div class="modal-content">
     <h3><i class="fas fa-clipboard-list"></i> Complete Order</h3>
-    <p style="margin-bottom: 8px;">Please provide your details to place order</p>
-    <input type="text" id="custName" placeholder="Full Name *" required>
-    <input type="tel" id="custPhone" placeholder="Phone Number * (e.g., 03148068523)" required>
-    <textarea id="custAddress" rows="2" placeholder="Delivery Address * (area, street, city)" required></textarea>
+    <input type="text" id="custName" placeholder="Full Name *">
+    <input type="tel" id="custPhone" placeholder="Phone Number * (e.g., 03148068523)">
+    <textarea id="custAddress" rows="2" placeholder="Delivery Address * (Area, Street, City)"></textarea>
     <div class="modal-buttons">
       <button class="submit-order" id="confirmOrderBtn"><i class="fab fa-whatsapp"></i> Confirm & Send</button>
       <button class="close-modal" id="closeModalBtn">Cancel</button>
@@ -397,38 +484,273 @@
   </div>
 </div>
 
+<div class="bottom-order-wrapper">
+  <button class="bottom-order-btn" id="bottomOrderBtn"><i class="fab fa-whatsapp"></i> PLACE ORDER</button>
+</div>
+
+<div class="footer-info">
+  <span><i class="fas fa-store"></i> Maher Beverages Wholesale </span>
+  <span><i class="fas fa-envelope"></i> mubashirjilani0@gmail.com | <i class="fab fa-whatsapp"></i> 0314 8068523</span>
+  <span><a href="tel:+923148068523"><i class="fas fa-phone"></i> Click to Call</a></span>
+</div>
+
 <script>
-  // ---------- DATA (3 brands, 5 sizes each, 3 flavors per brand) ----------
+  // ======================= CONFIGURATION DASHBOARD (EDIT ONLY HERE) =======================
+  const CONFIG = {
+    // ---------- PRICES (PKR) ----------
+    prices: {
+      // Pepsi Collection
+      "pepsi|jumbo|Pepsi": 900, "pepsi|jumbo|7up": 900, "pepsi|jumbo|Marinda": 900,
+      "pepsi|1.5L|Pepsi": 1100, "pepsi|1.5L|7up": 1100, "pepsi|1.5L|Marinda": 1100,
+      "pepsi|1L|Pepsi": 850, "pepsi|1L|7up": 850, "pepsi|1L|Marinda": 850,
+      "pepsi|500ml|Pepsi": 1100, "pepsi|500ml|7up": 1100, "pepsi|500ml|Marinda": 1100,
+      "pepsi|345ml|Pepsi": 800, "pepsi|345ml|7up": 800, "pepsi|345ml|Marinda": 800,
+      
+      // Next Cola Collection
+      "nextcola|jumbo|Netcola": 750, "nextcola|jumbo|Fizzup": 750, "nextcola|jumbo|Rango": 750,
+      "nextcola|1.5L|Netcola": 750, "nextcola|1.5L|Fizzup": 750, "nextcola|1.5L|Rango": 750,
+      "nextcola|1L|Netcola": 650, "nextcola|1L|Fizzup": 650, "nextcola|1L|Rango": 650,
+      "nextcola|500ml|Netcola": 850, "nextcola|500ml|Fizzup": 850, "nextcola|500ml|Rango": 850,
+      "nextcola|345ml|Netcola": 600, "nextcola|345ml|Fizzup": 600, "nextcola|345ml|Rango": 600,
+      
+      // Sting Energy (only 500ml and 345ml)
+      "sting|500ml|Sting": 850,
+      "sting|345ml|Sting": 850,
+      
+      // Milk Items (250ml except Qudrat 125ml)
+      "milk|250ml|Cup Shup": 1450,
+      "milk|250ml|Tarang": 1480,
+      "milk|250ml|Olpers": 2450,
+      "milk|250ml|Milkpak": 2400,
+      "milk|250ml|Today": 1250,
+      "milk|125ml|Qudrat": 650,
+      
+      // Juice Items
+      "juice|1.5L|Pakola Soda": 950,
+      "juice|500ml|Pakola Soda": 950,
+      "juice|250ml|Pakola Badam Milk Juice": 1150,
+      "juice|250ml|Pakola Strawberry Milk Juice": 1170,
+      "juice|1L|Slice": 950,
+      "juice|355ml|Slice": 750,
+      "juice|250ml|Slice Juice": 1000,
+      "juice|250ml|Shezan Juice": 700,
+      
+      // Water
+      "water|1.5L|Neo Pani": 400,
+      
+      // Coca‑Cola (commented out - prices kept for future)
+      // "cocacola|jumbo|Coca‑Cola": 0, "cocacola|jumbo|Sprite": 0, "cocacola|jumbo|Fanta": 0,
+      // "cocacola|1.5L|Coca‑Cola": 0, "cocacola|1.5L|Sprite": 0, "cocacola|1.5L|Fanta": 0,
+      // "cocacola|1L|Coca‑Cola": 0, "cocacola|1L|Sprite": 0, "cocacola|1L|Fanta": 0,
+      // "cocacola|500ml|Coca‑Cola": 0, "cocacola|500ml|Sprite": 0, "cocacola|500ml|Fanta": 0,
+      // "cocacola|345ml|Coca‑Cola": 0, "cocacola|345ml|Sprite": 0, "cocacola|345ml|Fanta": 0,
+    },
+
+    // ---------- IMAGES (per brand + size) ----------
+    images: {
+      default: "https://placehold.co/400x160/fef3e2/ffb347?text=🥤+Product",
+      // Pepsi images
+      "pepsi|jumbo": "https://gfesupplies.com/wp-content/uploads/2021/09/pepsib-7up-mirinda-970ml.jpg",
+      "pepsi|1.5L": "https://ar.getit.qa/cdn/shop/products/894088-01.jpg?v=1704883182",
+      "pepsi|1L": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvxPsxA1p8rFb7H6k9xq9_MrHfs7jjtDMhCOGkVLvkvw&s",
+      "pepsi|500ml": "https://as1.ftcdn.net/jpg/02/88/22/54/1000_F_288225405_5aRe7xST2qSwe3kr4u51aq4U4GTAutxp.jpg",
+      "pepsi|345ml": "https://potatox.pk/wp-content/uploads/2025/06/300ml-drink.png",
+      // Next Cola images
+      "nextcola|jumbo": "https://pizzaicebar.pk/admin/uploads/68e0e156f3971_1.png",
+      "nextcola|1.5L": "https://img.drz.lazcdn.com/g/kf/S84185d48319c4040a8de5c88c327dddct.jpg_720x720q80.jpg",
+      "nextcola|1L": "https://restomart.pk/wp-content/uploads/2024/10/Next-Cola-Soft-Drink.jpg",
+      "nextcola|500ml": "https://pizzaicebar.pk/admin/uploads/68e0e0d65638d_1.png",
+      "nextcola|345ml": "https://www.vhv.rs/dpng/d/476-4767635_cold-drink-in-pakistan-hd-png-download.png",
+      // Sting images (use default for now)
+      "sting|500ml": "https://my-live-01.slatic.net/p/fe5ade23478d59022a49a48262a4d0f0.png",
+      "sting|345ml": "https://media.naheed.pk/catalog/product/cache/2f2d0cb0c5f92580479e8350be94f387/i/c/ic-1069122_sting_berry_blast_500ml_pet.jpg",
+      // Milk items images (use default)
+      "milk|250ml": "https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/6990a11f-0cc1-459e-8df1-dc64cfb1e335.jpg?height=480",
+      "milk|125ml": "https://howmuchpos.s3.us-west-2.amazonaws.com/spree/products/1451916/original/qudrat-milk-138762.jpg",
+      // Juice items
+      "juice|1.5L": "https://www.dsmonline.pk/media/catalog/product/cache/e626209f6586797a49e0d0a395e17e33/p/a/pakola_ice_cream_soda_1.5ltr_pet.png",
+      "juice|500ml": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC0bwIfsFZJlLDSQaAmmesr0ViZjDv6mLbG5ho9xq65g&s",
+      "juice|250ml": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV8rQsCs3uKTsNw78HXa1IJF-fuUn_-6_X-A&s",
+      "juice|1L": "https://qne.com.pk/cdn/shop/files/orgsize_156191772092253.jpg?v=1772092255",
+      "juice|355ml": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOS_mW7Tz7_8pa8JNeeIduh1grTOVOIiMgsQ&s",
+      // Water
+      "water|1.5L": "https://5.imimg.com/data5/SELLER/Default/2020/10/SS/BC/CV/521830/mineral-water-bottle-500x500.jpg",
+    },
+
+    // ---------- DISABLE PRODUCTS (add product keys to hide) ----------
+    disabled: [
+      // Coca‑Cola products are disabled by removing the brand from 'brands' array (see below)
+      // You can re-enable Coca‑Cola by uncommenting the brand in brands array.
+    ]
+  };
+
+  // ---------- BRANDS (add new brands here; comment/uncomment to show/hide) ----------
   const brands = [
     { displayName: "🥤 Pepsi Collection", brandKey: "pepsi", products: ["Pepsi", "7up", "Marinda"] },
     { displayName: "⚡ Next Cola Collection", brandKey: "nextcola", products: ["Netcola", "Fizzup", "Rango"] },
-    { displayName: "🍹 Coca‑Cola Collection", brandKey: "cocacola", products: ["Coca‑Cola", "Sprite", "Fanta"] }
+    { displayName: "⚡ Sting Energy", brandKey: "sting", products: ["Sting"] },   // only 500ml & 345ml sizes below
+    { displayName: "🥛 Milk & Dairy (250ml / 125ml)", brandKey: "milk", products: ["Cup Shup", "Tarang", "Olpers", "Milkpak", "Today", "Qudrat"] },
+    { displayName: "🧃 Juice Collection", brandKey: "juice", products: ["Pakola Soda", "Pakola Badam Milk Juice", "Pakola Strawberry Milk Juice", "Slice", "Slice Juice", "Shezan Juice"] },
+    { displayName: "💧 Mineral Water", brandKey: "water", products: ["Neo Pani"] },
+    
+    // 🔽 COCA‑COLA SECTION – COMMENTED OUT. TO RE-ENABLE, UNCOMMENT THE LINES BELOW AND ALSO UNCOMMENT PRICES IN CONFIG.prices.
+    // { displayName: "🍹 Coca‑Cola Collection", brandKey: "cocacola", products: ["Coca‑Cola", "Sprite", "Fanta"] },
   ];
+
+  // ---------- SIZES (add new sizes here) ----------
   const sizes = [
-    { label: "Jumbo (2.5L)", key: "jumbo", basePrice: 190 },
-    { label: "1.5 Litre", key: "1.5L", basePrice: 750 },
-    { label: "1 Litre", key: "1L", basePrice: 650 },
-    { label: "500 ml", key: "500ml", basePrice: 80 },
-    { label: "300 ml", key: "300ml", basePrice: 60 }
+    { label: "Jumbo (2.5L)", key: "jumbo" },
+    { label: "1.5 Litre", key: "1.5L" },
+    { label: "1 Litre", key: "1L" },
+    { label: "500 ml", key: "500ml" },
+    { label: "345 ml", key: "345ml" },
+    { label: "355 ml", key: "355ml" },
+    { label: "250 ml", key: "250ml" },
+    { label: "125 ml", key: "125ml" },
   ];
 
+  // ------------------- DO NOT EDIT BELOW THIS LINE -------------------
   let quantities = {};
-  let productMetaMap = {};
+  let productMeta = {};
 
-  function initQuantities() {
+  function isProductEnabled(key) { return !CONFIG.disabled.includes(key); }
+
+  function initData() {
     for (let b of brands) {
       for (let s of sizes) {
-        for (let prod of b.products) {
-          const key = `${b.brandKey}|${s.key}|${prod}`;
-          quantities[key] = 0;
-          productMetaMap[key] = {
-            productFlavor: prod,
-            sizeLabel: s.label,
-            price: s.basePrice,
-            brandName: b.displayName
-          };
+        for (let flavor of b.products) {
+          const key = `${b.brandKey}|${s.key}|${flavor}`;
+          const price = CONFIG.prices[key];
+          // Only add if price exists and >0 and product not disabled
+          if (price !== undefined && price > 0 && isProductEnabled(key)) {
+            // Special case: Sting should only appear for 500ml and 345ml
+            if (b.brandKey === "sting" && !(s.key === "500ml" || s.key === "345ml")) continue;
+            // For milk, Qudrat only 125ml, others only 250ml
+            if (b.brandKey === "milk") {
+              if (flavor === "Qudrat" && s.key !== "125ml") continue;
+              if (flavor !== "Qudrat" && s.key !== "250ml") continue;
+            }
+            // For juice, specific sizes per product
+            if (b.brandKey === "juice") {
+              if (flavor === "Pakola Soda" && !(s.key === "1.5L" || s.key === "500ml")) continue;
+              if ((flavor === "Pakola Badam Milk Juice" || flavor === "Pakola Strawberry Milk Juice") && s.key !== "250ml") continue;
+              if (flavor === "Slice" && !(s.key === "1L" || s.key === "355ml")) continue;
+              if ((flavor === "Slice Juice" || flavor === "Shezan Juice") && s.key !== "250ml") continue;
+            }
+            // Water only 1.5L
+            if (b.brandKey === "water" && s.key !== "1.5L") continue;
+            
+            quantities[key] = 0;
+            productMeta[key] = {
+              flavor: flavor,
+              sizeLabel: s.label,
+              price: price,
+              brandKey: b.brandKey,
+              sizeKey: s.key,
+            };
+          }
         }
       }
+    }
+  }
+
+  function getImageUrl(brandKey, sizeKey) {
+    const customKey = `${brandKey}|${sizeKey}`;
+    if (CONFIG.images[customKey] && CONFIG.images[customKey] !== "") return CONFIG.images[customKey];
+    return CONFIG.images.default;
+  }
+
+  let toastTimeout;
+  function showNotification(msg) {
+    const toast = document.getElementById('toastMsg');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+
+  function bumpBadge() {
+    const badge = document.getElementById('cartBadge');
+    badge.classList.add('bump');
+    setTimeout(() => badge.classList.remove('bump'), 200);
+  }
+
+  function updateAllUI() {
+    let totalQty = 0;
+    for (let q of Object.values(quantities)) totalQty += q;
+    document.getElementById('cartBadge').innerText = totalQty;
+    renderCartSidebar();
+  }
+
+  function renderCartSidebar() {
+    const cartItemsDiv = document.getElementById('cartItemsList');
+    const cartTotalSpan = document.getElementById('cartTotalPrice');
+    let itemsHtml = '';
+    let total = 0;
+    for (let [key, qty] of Object.entries(quantities)) {
+      if (qty > 0 && productMeta[key]) {
+        const meta = productMeta[key];
+        total += meta.price * qty;
+        itemsHtml += `
+          <div class="cart-item" data-key="${key}">
+            <div class="cart-item-details">
+              <div class="cart-item-name">${meta.flavor} (${meta.sizeLabel})</div>
+              <div class="cart-item-price">PKR ${meta.price} each</div>
+            </div>
+            <div class="cart-item-controls">
+              <button class="cart-minus" data-key="${key}">-</button>
+              <span style="min-width:28px; text-align:center;">${qty}</span>
+              <button class="cart-plus" data-key="${key}">+</button>
+              <button class="cart-remove" data-key="${key}" style="background:#ffdddd; color:red;">🗑️</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+    if (itemsHtml === '') itemsHtml = '<div style="text-align:center; padding:2rem;">Cart is empty</div>';
+    cartItemsDiv.innerHTML = itemsHtml;
+    cartTotalSpan.innerText = `PKR ${total}`;
+
+    document.querySelectorAll('.cart-minus').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.getAttribute('data-key');
+        if (quantities[key] > 0) {
+          quantities[key]--;
+          updateAllUI();
+          syncCardQuantity(key);
+          showNotification("✓ Removed one");
+          bumpBadge();
+        }
+      };
+    });
+    document.querySelectorAll('.cart-plus').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.getAttribute('data-key');
+        quantities[key]++;
+        updateAllUI();
+        syncCardQuantity(key);
+        showNotification("✓ Added to cart");
+        bumpBadge();
+      };
+    });
+    document.querySelectorAll('.cart-remove').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.getAttribute('data-key');
+        const removedQty = quantities[key];
+        quantities[key] = 0;
+        updateAllUI();
+        syncCardQuantity(key);
+        showNotification(`✓ Removed ${removedQty} item(s)`);
+        bumpBadge();
+      };
+    });
+  }
+
+  function syncCardQuantity(key) {
+    const row = document.querySelector(`.product-row[data-pkey="${key}"]`);
+    if (row) {
+      const qtySpan = row.querySelector('.qty-number');
+      if (qtySpan) qtySpan.innerText = quantities[key];
     }
   }
 
@@ -436,208 +758,170 @@
     const container = document.getElementById('brands-container');
     container.innerHTML = '';
     for (let b of brands) {
+      let hasAny = false;
       const section = document.createElement('div');
-      section.classList.add('brand-section');
       const title = document.createElement('h2');
-      title.classList.add('brand-title');
+      title.className = 'brand-title';
       title.innerText = b.displayName;
       section.appendChild(title);
-
       const grid = document.createElement('div');
-      grid.classList.add('cards-grid');
-
+      grid.className = 'cards-grid';
+      
+      // Collect sizes that have any product for this brand
       for (let s of sizes) {
+        let cardHas = false;
         const card = document.createElement('div');
-        card.classList.add('drink-card');
-
-        // Image placeholder (user will replace later)
+        card.className = 'drink-card';
         const imgDiv = document.createElement('div');
-        imgDiv.classList.add('card-img');
+        imgDiv.className = 'card-img';
         const img = document.createElement('img');
-        img.src = "https://placehold.co/400x200/fef3e2/ffb347?text=🥤+Cold+Drink";
-        img.alt = "cold drink";
+        img.src = getImageUrl(b.brandKey, s.key);
+        img.alt = "product";
         imgDiv.appendChild(img);
-        const hint = document.createElement('div');
-        hint.classList.add('img-placeholder');
-        hint.innerText = "your image here";
-        imgDiv.appendChild(hint);
         card.appendChild(imgDiv);
-
-        const content = document.createElement('div');
-        content.classList.add('card-content');
-
-        const sizeTitle = document.createElement('div');
-        sizeTitle.classList.add('size-badge');
-        sizeTitle.innerText = s.label;
-        content.appendChild(sizeTitle);
-
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'card-content';
+        const sizeBadge = document.createElement('div');
+        sizeBadge.className = 'size-badge';
+        sizeBadge.innerText = s.label;
+        contentDiv.appendChild(sizeBadge);
         const sub = document.createElement('div');
-        sub.classList.add('brand-sub');
+        sub.className = 'brand-sub';
         sub.innerText = b.displayName.split(' ')[0] + " series";
-        content.appendChild(sub);
+        contentDiv.appendChild(sub);
 
-        // Create product rows for each flavor
-        for (let prod of b.products) {
-          const key = `${b.brandKey}|${s.key}|${prod}`;
-          const meta = productMetaMap[key];
-
+        for (let flavor of b.products) {
+          const key = `${b.brandKey}|${s.key}|${flavor}`;
+          if (!productMeta[key]) continue;
+          cardHas = true;
+          hasAny = true;
+          const meta = productMeta[key];
           const row = document.createElement('div');
-          row.classList.add('product-row');
-
-          const left = document.createElement('div');
-          left.classList.add('product-info');
+          row.className = 'product-row';
+          row.setAttribute('data-pkey', key);
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'product-info';
           const nameSpan = document.createElement('div');
-          nameSpan.classList.add('product-name');
-          nameSpan.innerText = prod;
+          nameSpan.className = 'product-name';
+          nameSpan.innerText = flavor;
           const priceSpan = document.createElement('div');
-          priceSpan.classList.add('product-price');
+          priceSpan.className = 'product-price';
           priceSpan.innerText = `PKR ${meta.price}`;
-          left.appendChild(nameSpan);
-          left.appendChild(priceSpan);
-
+          infoDiv.appendChild(nameSpan);
+          infoDiv.appendChild(priceSpan);
           const qtyCtrl = document.createElement('div');
-          qtyCtrl.classList.add('quantity-control');
+          qtyCtrl.className = 'quantity-control';
           const minusBtn = document.createElement('button');
-          minusBtn.classList.add('qty-btn', 'minus');
+          minusBtn.className = 'qty-btn minus';
           minusBtn.innerHTML = '<i class="fas fa-minus"></i>';
           const qtySpan = document.createElement('span');
-          qtySpan.classList.add('qty-number');
+          qtySpan.className = 'qty-number';
           qtySpan.innerText = quantities[key];
           const plusBtn = document.createElement('button');
-          plusBtn.classList.add('qty-btn', 'plus');
+          plusBtn.className = 'qty-btn plus';
           plusBtn.innerHTML = '<i class="fas fa-plus"></i>';
-
           qtyCtrl.appendChild(minusBtn);
           qtyCtrl.appendChild(qtySpan);
           qtyCtrl.appendChild(plusBtn);
-          row.appendChild(left);
+          row.appendChild(infoDiv);
           row.appendChild(qtyCtrl);
-          content.appendChild(row);
+          contentDiv.appendChild(row);
 
-          // Event handlers
           minusBtn.onclick = () => {
             if (quantities[key] > 0) {
               quantities[key]--;
               qtySpan.innerText = quantities[key];
-              updateSummary();
+              updateAllUI();
+              showNotification("✓ Removed one");
+              bumpBadge();
             }
           };
           plusBtn.onclick = () => {
             quantities[key]++;
             qtySpan.innerText = quantities[key];
-            updateSummary();
+            updateAllUI();
+            showNotification("✓ Added to cart");
+            bumpBadge();
           };
         }
-
-        card.appendChild(content);
-        grid.appendChild(card);
+        if (cardHas) {
+          card.appendChild(contentDiv);
+          grid.appendChild(card);
+        }
       }
-      section.appendChild(grid);
-      container.appendChild(section);
-    }
-    updateSummary();
-  }
-
-  function updateSummary() {
-    let totalQty = 0;
-    let totalPrice = 0;
-    for (let [key, qty] of Object.entries(quantities)) {
-      if (qty > 0) {
-        totalQty += qty;
-        totalPrice += (productMetaMap[key]?.price || 0) * qty;
+      if (hasAny) {
+        section.appendChild(grid);
+        container.appendChild(section);
       }
     }
-    document.getElementById('total-quantity').innerText = totalQty;
-    document.getElementById('total-price').innerText = totalPrice;
+    updateAllUI();
   }
 
-  // Build order text for WhatsApp
-  function getOrderLines() {
-    const lines = [];
-    for (let [key, qty] of Object.entries(quantities)) {
-      if (qty > 0 && productMetaMap[key]) {
-        lines.push(`• ${qty}x ${productMetaMap[key].productFlavor} (${productMetaMap[key].sizeLabel}) = PKR ${productMetaMap[key].price * qty}`);
-      }
-    }
-    return lines;
-  }
+  // Cart sidebar controls
+  const floatingBtn = document.getElementById('floatingCartBtn');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const overlay = document.getElementById('cartOverlay');
+  const closeCart = document.getElementById('closeCartBtn');
+  function openCart() { cartSidebar.classList.add('open'); overlay.classList.add('active'); }
+  function closeCartFunc() { cartSidebar.classList.remove('open'); overlay.classList.remove('active'); }
+  floatingBtn.onclick = openCart;
+  closeCart.onclick = closeCartFunc;
+  overlay.onclick = closeCartFunc;
 
-  // Direct WhatsApp with customer details and order
-  function sendToWhatsApp(name, phone, address, orderLines, total) {
-    let message = `🛒 *ORDER* 🛒%0A`;
-    message += `👤 *Name:* ${name}%0A`;
-    message += `📞 *Phone:* ${phone}%0A`;
-    message += `📍 *Address:* ${address}%0A%0A`;
-    message += `📦 *ORDER DETAILS:*%0A`;
-    orderLines.forEach(line => { message += `${line}%0A`; });
-    message += `%0A💰 *TOTAL AMOUNT: PKR ${total}*%0A%0A`;
-    message += `⏳ Please confirm availability and delivery. Thank you!`;
-    const whatsappUrl = `https://wa.me/923148068523?text=${message}`;
-    window.open(whatsappUrl, '_blank');
-  }
-
-  // ---------- Modal Logic ----------
+  // Order modal logic
   const modal = document.getElementById('orderModal');
-  const openBtn = document.getElementById('open-order-modal');
-  const closeBtn = document.getElementById('closeModalBtn');
-  const confirmBtn = document.getElementById('confirmOrderBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+  const cartOrderBtn = document.getElementById('cartOrderBtn');
+  const bottomOrderBtn = document.getElementById('bottomOrderBtn');
 
-  openBtn.onclick = () => {
-    // Check if any item selected
+  function openOrderModal() {
     let hasItems = false;
-    for (let q of Object.values(quantities)) {
-      if (q > 0) { hasItems = true; break; }
-    }
-    if (!hasItems) {
-      alert("❌ Please add at least one or more product before placing order!");
-      return;
-    }
+    for (let q of Object.values(quantities)) if (q > 0) { hasItems = true; break; }
+    if (!hasItems) { alert("Cart is empty. Add items first."); return; }
     modal.style.display = 'flex';
-  };
+    closeCartFunc();
+  }
 
-  closeBtn.onclick = () => {
-    modal.style.display = 'none';
-  };
+  cartOrderBtn.onclick = openOrderModal;
+  bottomOrderBtn.onclick = openOrderModal;
+  closeModalBtn.onclick = () => modal.style.display = 'none';
+  window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
 
-  window.onclick = (e) => {
-    if (e.target === modal) modal.style.display = 'none';
-  };
-
-  confirmBtn.onclick = () => {
+  confirmOrderBtn.onclick = () => {
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
     const address = document.getElementById('custAddress').value.trim();
-
     if (!name || !phone || !address) {
-      alert("Please fill in all fields: Name, Phone Number, and Address.");
+      alert("Please fill Name, Phone Number, and Delivery Address.");
       return;
     }
-
-    const orderLines = getOrderLines();
+    let orderLines = [];
     let total = 0;
     for (let [key, qty] of Object.entries(quantities)) {
-      if (qty > 0 && productMetaMap[key]) {
-        total += productMetaMap[key].price * qty;
+      if (qty > 0 && productMeta[key]) {
+        orderLines.push(`• ${qty}x ${productMeta[key].flavor} (${productMeta[key].sizeLabel}) = PKR ${productMeta[key].price * qty}`);
+        total += productMeta[key].price * qty;
       }
     }
-
-    if (orderLines.length === 0) {
-      alert("No items selected. Add products before ordering.");
-      return;
-    }
-
-    // Send to WhatsApp immediately
-    sendToWhatsApp(name, phone, address, orderLines, total);
-
-    // Close modal and reset form
+    if (orderLines.length === 0) { alert("No items selected."); return; }
+    
+    let message = `🛒 *NEW WHOLESALE ORDER* 🛒%0A`;
+    message += `👤 *Name:* ${name}%0A📞 *Phone:* ${phone}%0A📍 *Address:* ${address}%0A%0A`;
+    message += `📦 *ORDER DETAILS:*%0A`;
+    orderLines.forEach(line => { message += `${line}%0A`; });
+    message += `%0A💰 *TOTAL AMOUNT: PKR ${total}*%0A%0AThank you! Please confirm availability.`;
+    
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/923148068523?text=${encodedMessage}`, '_blank');
+    
     modal.style.display = 'none';
     document.getElementById('custName').value = '';
     document.getElementById('custPhone').value = '';
     document.getElementById('custAddress').value = '';
   };
 
-  // Initialize everything
-  initQuantities();
+  initData();
   buildUI();
 </script>
 </body>
